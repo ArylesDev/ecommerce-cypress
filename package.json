@@ -1,0 +1,13 @@
+{
+  "name": "ecommerce-cypress",
+  "version": "1.0.0",
+  "description": "Projet e-commerce avec tests Cypress",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^15.13.1",
+    "serve": "^14.2.6"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopTest - Commande</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🛍️ ShopTest</h1>
+      <a href="cart.html" class="cart-link">← Retour au panier</a>
+    </header>
+
+    <main>
+      <h2>Finaliser ma commande</h2>
+
+      <div class="checkout-container">
+        <div class="checkout-form">
+          <h3>Vos informations</h3>
+
+          <div class="form-group">
+            <label for="firstname">Prénom</label>
+            <input
+              type="text"
+              id="firstname"
+              data-testid="input-firstname"
+              placeholder="Jean"
+            />
+            <span class="error" data-testid="error-firstname"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="lastname">Nom</label>
+            <input
+              type="text"
+              id="lastname"
+              data-testid="input-lastname"
+              placeholder="Dupont"
+            />
+            <span class="error" data-testid="error-lastname"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              data-testid="input-email"
+              placeholder="jean@email.com"
+            />
+            <span class="error" data-testid="error-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Adresse</label>
+            <input
+              type="text"
+              id="address"
+              data-testid="input-address"
+              placeholder="12 rue de la Paix"
+            />
+            <span class="error" data-testid="error-address"></span>
+          </div>
+
+          <button
+            id="btn-submit"
+            data-testid="btn-submit"
+            onclick="submitOrder()"
+          >
+            Confirmer la commande
+          </button>
+        </div>
+
+        <div class="order-summary">
+          <h3>Récapitulatif</h3>
+          <div id="order-items" data-testid="order-items"></div>
+          <p>Total : <strong data-testid="order-total"></strong></p>
+        </div>
+      </div>
+
+      <div id="order-success" data-testid="order-success" style="display: none">
+        <h3>✅ Commande confirmée !</h3>
+        <p>Merci pour votre achat. Vous recevrez un email de confirmation.</p>
+        <a href="index.html" data-testid="btn-back-home">Retour à l'accueil</a>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

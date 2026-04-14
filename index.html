@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopTest</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🛍️ ShopTest</h1>
+      <a href="cart.html" class="cart-link">
+        🛒 Panier (<span id="cart-count">0</span>)
+      </a>
+    </header>
+
+    <main>
+      <h2>Nos produits</h2>
+      <div class="products-grid" id="products-grid">
+        <div class="product-card" data-testid="product-1">
+          <img
+            src="https://picsum.photos/seed/shoes/200/150"
+            alt="Chaussures"
+          />
+          <h3 data-testid="product-name-1">Chaussures de sport</h3>
+          <p data-testid="product-price-1">59,99 €</p>
+          <button
+            data-testid="add-to-cart-1"
+            onclick="addToCart('Chaussures de sport', 59.99)"
+          >
+            Ajouter au panier
+          </button>
+        </div>
+
+        <div class="product-card" data-testid="product-2">
+          <img src="https://picsum.photos/seed/tshirt/200/150" alt="T-shirt" />
+          <h3 data-testid="product-name-2">T-shirt coton</h3>
+          <p data-testid="product-price-2">19,99 €</p>
+          <button
+            data-testid="add-to-cart-2"
+            onclick="addToCart('T-shirt coton', 19.99)"
+          >
+            Ajouter au panier
+          </button>
+        </div>
+
+        <div class="product-card" data-testid="product-3">
+          <img src="https://picsum.photos/seed/bag/200/150" alt="Sac" />
+          <h3 data-testid="product-name-3">Sac à dos</h3>
+          <p data-testid="product-price-3">34,99 €</p>
+          <button
+            data-testid="add-to-cart-3"
+            onclick="addToCart('Sac à dos', 34.99)"
+          >
+            Ajouter au panier
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

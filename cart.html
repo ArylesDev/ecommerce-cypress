@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopTest - Panier</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🛍️ ShopTest</h1>
+      <a href="index.html" class="cart-link">← Continuer mes achats</a>
+    </header>
+
+    <main>
+      <h2>Mon Panier</h2>
+
+      <div id="cart-empty" data-testid="cart-empty">
+        <p>Votre panier est vide.</p>
+        <a href="index.html">Voir les produits</a>
+      </div>
+
+      <div id="cart-content" data-testid="cart-content" style="display: none">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Prix</th>
+              <th>Quantité</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cart-items" data-testid="cart-items"></tbody>
+        </table>
+
+        <div class="cart-summary">
+          <p>Total : <strong data-testid="cart-total">0 €</strong></p>
+          <a
+            href="checkout.html"
+            class="btn-checkout"
+            data-testid="btn-checkout"
+          >
+            Commander
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
