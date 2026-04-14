@@ -12,18 +12,24 @@ jobs:
 
     steps:
       - name: Récupère le code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Installe Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: 18
 
       - name: Installe les dépendances
         run: npm install
 
+      - name: Installe serve
+        run: npm install -g serve
+
       - name: Lance un serveur HTTP
-        run: npx serve . &
+        run: serve . -l 3000 &
+
+      - name: Attend que le serveur soit prêt
+        run: sleep 3
 
       - name: Met à jour la baseUrl
         run: |
