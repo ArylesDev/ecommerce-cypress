@@ -1,0 +1,33 @@
+name: Tests Cypress
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupère le code
+        uses: actions/checkout@v3
+
+      - name: Installe Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Installe les dépendances
+        run: npm install
+
+      - name: Lance un serveur HTTP
+        run: npx serve . &
+
+      - name: Met à jour la baseUrl
+        run: |
+          sed -i "s|http://127.0.0.1:5500|http://localhost:3000|g" cypress.config.js
+
+      - name: Lance les tests Cypress
+        run: npx cypress run
