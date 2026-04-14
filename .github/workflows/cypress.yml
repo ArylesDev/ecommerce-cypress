@@ -14,20 +14,6 @@ jobs:
       - name: Récupère le code
         uses: actions/checkout@v4
 
-      - name: Installe Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-
-      - name: Installe les dépendances
-        run: npm install
-
-      - name: Donne les droits à Cypress
-        run: chmod +x ./node_modules/.bin/cypress
-
-      - name: Installe le binaire Cypress
-        run: npx cypress install
-
       - name: Installe serve
         run: npm install -g serve
 
@@ -42,4 +28,6 @@ jobs:
           sed -i "s|http://127.0.0.1:5500|http://localhost:3000|g" cypress.config.js
 
       - name: Lance les tests Cypress
-        run: npx cypress run
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: .
