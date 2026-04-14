@@ -36,4 +36,4 @@ jobs:
           sed -i "s|http://127.0.0.1:5500|http://localhost:3000|g" cypress.config.js
 
       - name: Lance les tests Cypress
-        run: npx cypress run
+        run: ./node_modules/.bin/cypress run
