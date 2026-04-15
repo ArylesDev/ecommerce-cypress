@@ -1,10 +1,12 @@
 describe("Page Panier", () => {
   // Avant chaque test on vide le panier et on va sur la page panier
   beforeEach(() => {
-    cy.clearLocalStorage();
-    cy.visit("/cart.html");
+    cy.visit("/cart.html", {
+      onBeforeLoad(win) {
+        win.localStorage.clear();
+      },
+    });
   });
-
   it("affiche le panier vide par défaut", () => {
     cy.get('[data-testid="cart-empty"]').should("be.visible");
     cy.get('[data-testid="cart-content"]').should("not.be.visible");
